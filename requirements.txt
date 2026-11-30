@@ -8,3 +8,4 @@ bcrypt>=4.0,<5
 python-docx>=1.1
 pypdf>=5.0
 openai>=1.40
+psycopg[binary]>=3.2,<4
