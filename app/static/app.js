@@ -536,6 +536,79 @@ async function loadCustomerPortal() {
   );
 }
 
+
+
+
+// SYSTEM RESET BUTTON - ADMIN ONLY
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    console.log("SYSTEM RESET SCRIPT LOADED");
+
+    const systemResetBtn = document.getElementById("systemResetBtn");
+
+    console.log("Reset button:", systemResetBtn);
+
+    if (!systemResetBtn) {
+        console.error("System Reset button was not found in HTML.");
+        return;
+    }
+
+    systemResetBtn.addEventListener("click", async function () {
+
+        if (state.user?.role !== "admin") {
+            alert("Access denied. Administrators only.");
+            return;
+        }
+
+        if (!confirm(
+            "WARNING!\n\nThis will permanently delete business records.\n\nAll registered user accounts will be preserved.\n\nContinue?"
+        )) return;
+
+        const confirmation = prompt("Type RESET to confirm:");
+
+        if (confirmation !== "RESET") {
+            alert("System reset cancelled.");
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("confirmation", "RESET");
+
+        try {
+            systemResetBtn.disabled = true;
+            systemResetBtn.textContent = "Resetting...";
+
+            const response = await fetch("/api/admin/system-reset", {
+                method: "POST",
+                body: formData,
+                credentials: "same-origin"
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.detail || "System reset failed.");
+            }
+
+            alert(result.message || "System reset completed successfully.");
+
+            location.reload();
+
+        } catch (error) {
+            console.error("System reset error:", error);
+            alert(error.message || "System reset failed.");
+
+        } finally {
+            systemResetBtn.disabled = false;
+            systemResetBtn.textContent = "Reset System";
+        }
+    });
+
+});
+
+
+
 function addOrderLine(description = "", quantity = 1, unitPrice = 0) {
   const row = document.createElement("div");
   row.className = "order-line";
