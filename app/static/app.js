@@ -501,6 +501,10 @@ async function loadCustomerPortal() {
     api("/api/documents"),
     api("/api/tshirts")
   ]);
+
+
+  window.print();
+  
   state.user = user;
   state.services = services;
   $("#portalGreeting").textContent = `Welcome, ${user.name.split(" ")[0]}`;

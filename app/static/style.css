@@ -254,3 +254,38 @@ tbody tr:hover{background:#fcfcfe}
 @media(max-width:850px) and (min-width:621px){.nav-link:not(.active){display:flex;font-size:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print {.no-print {display: none !important;} body { background: white;}}
+@media print {
+    /* Hide everything on the page */
+    body * {
+        visibility: hidden !important;
+    }
+
+    /* Show only the document editor */
+    #documentEditorText,
+    #documentEditorText * {
+        visibility: visible !important;
+    }
+
+    #documentEditorText {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: auto;
+        min-height: 100%;
+        border: none;
+        box-shadow: none;
+        outline: none;
+        resize: none;
+        overflow: visible;
+        color: black;
+        background: white;
+        font-size: 12pt;
+        padding: 0;
+    }
+
+    @page {
+        size: A4;
+        margin: 20mm;
+    }
+}
