@@ -59,9 +59,12 @@ with engine.begin() as connection:
             "BOOLEAN NOT NULL DEFAULT 0"
         ))
 os.makedirs(UPLOAD_DIR, exist_ok=True)
-if not SESSION_SECRET:
-    SESSION_SECRET = secrets.token_urlsafe(48)
-    logging.getLogger("printbiz").warning("SESSION_SECRET is unset; active sessions will expire when the app restarts.")
+# PERMANENT SESSION SECURITY
+if not SESSION_SECRET or len(SESSION_SECRET) < 32:
+    raise RuntimeError(
+        "SESSION_SECRET is missing or invalid. "
+        "Configure a permanent SESSION_SECRET in Render."
+    )
 app = FastAPI(title=BUSINESS_NAME, version="1.0.0", description="Stationery, printing and AI document business platform")
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
