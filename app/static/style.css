@@ -253,3 +253,4 @@ tbody tr:hover{background:#fcfcfe}
 @media(max-width:620px){.nav-link:not(.active){display:flex;font-size:10px}}
 @media(max-width:850px) and (min-width:621px){.nav-link:not(.active){display:flex;font-size:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print {.no-print {display: none !important;} body { background: white;}}

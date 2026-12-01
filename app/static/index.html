@@ -63,7 +63,19 @@
             <div class="table-wrap" id="recentOrders"></div>
           </section>
           <section class="card">
-            <div class="card-heading"><div><div class="eyebrow">NEEDS ATTENTION</div><h2>Low stock</h2></div><button class="text-button" data-go="inventory">Inventory →</button></div>
+            <div class="card-heading"><div><div class="eyebrow">NEEDS ATTENTION</div><h2>Low stock</h2>
+     
+     
+     
+            <button type="reset" class="btn btn-secondary">
+    <i class="fas fa-undo"></i> Reset
+</button>
+
+
+
+
+
+</div><button class="text-button" data-go="inventory">Inventory →</button></div>
             <div id="lowStock" class="compact-list"></div>
           </section>
           <section class="card">
@@ -80,10 +92,13 @@
       </section>
 
       <section class="view" id="view-orders">
-        <div class="page-heading"><div><div class="eyebrow">SALES & CHECKOUT</div><h1>Orders & payments</h1><p>Create a priced order, record payments and print a receipt.</p></div></div>
+        <div class="page-heading"><div><div class="eyebrow">SALES & CHECKOUT</div>
+        <h1>Orders & payments</h1><p>Create a priced order, record payments and print a receipt.</p>
+      </div></div>
         <div class="content-grid">
           <section class="card">
-            <div class="card-heading"><div><div class="eyebrow">NEW SALE</div><h2>Create order</h2></div><span class="pill">Quotation</span></div>
+            <div class="card-heading"><div><div class="eyebrow">NEW SALE</div>
+            <h2>Create order</h2></div><span class="pill">Quotation</span></div>
             <form id="orderForm" class="form-stack">
               <label>Customer<select name="customer_id" id="customerSelect" required><option value="">Select a customer</option></select></label>
               <div class="form-section-title">Order items <button type="button" class="text-button" id="addOrderLine">＋ Add item</button></div>
@@ -110,6 +125,15 @@
           <section class="card span-two">
             <div class="card-heading"><div><div class="eyebrow">ORDER REGISTER</div><h2>All recent orders</h2></div><button class="button button-quiet" id="refreshOrders">Refresh</button></div>
             <div class="table-wrap" id="ordersTable"></div>
+
+
+            
+      <button type="reset" class="btn btn-secondary">
+    <i class="fas fa-undo"></i> Reset
+</button>
+
+
+
           </section>
         </div>
       </section>
@@ -125,6 +149,19 @@
               <label>Email <span class="optional">(optional)</span><input name="email" type="email" placeholder="name@example.com"></label>
               <label class="checkbox-label"><input name="whatsapp_opt_in" type="checkbox" value="true"> Customer agrees to WhatsApp job-completion messages</label>
               <button class="button button-primary">Save customer</button>
+
+
+
+
+              
+      <button type="reset" class="btn btn-secondary">
+    <i class="fas fa-undo"></i> Reset
+</button>
+
+
+
+
+
               <div id="customerMsg" class="form-message" aria-live="polite"></div>
             </form>
           </section>
@@ -287,7 +324,13 @@
       </section>
 
       <section class="view" id="view-activity">
-        <div class="page-heading"><div><div class="eyebrow">ACCOUNTABILITY</div><h1>Activity log</h1><p>Review recent recorded changes and transactions.</p></div><button class="button button-quiet" id="refreshAudit">Refresh</button></div>
+        <div class="page-heading"><div><div class="eyebrow">ACCOUNTABILITY</div>
+        <h1>Activity log</h1>
+        <p>Review recent recorded changes and transactions.</p>
+      </div><button class="button button-quiet" id="refreshAudit">Refresh</button></div>
+     
+
+
         <section class="card"><div class="table-wrap" id="auditTable"></div></section>
       </section>
 
@@ -391,6 +434,8 @@
   <div class="eyebrow">DOCUMENT PREVIEW</div><h2 id="previewTitle">Edited document</h2>
   <pre id="previewText" class="document-preview"></pre>
   <a id="downloadEdited" class="button button-primary download-link" href="#">Download edited file</a>
+
+  
 </dialog>
 <dialog id="jobHistoryDialog" class="modal job-history-dialog">
   <form method="dialog" class="modal-close"><button class="icon-button" aria-label="Close">×</button></form>
@@ -427,6 +472,22 @@
     <label>Size
       <select id="editorFontSize"><option>10</option><option selected>11</option><option>12</option><option>14</option><option>16</option><option>18</option></select>
     </label>
+    
+
+    <label>
+    Line Spacing:
+    <select id="editorLineSpacing">
+        <option value="1">1.0</option>
+        <option value="1.15">1.15</option>
+        <option value="1.5" selected>1.5</option>
+        <option value="2">2.0</option>
+        <option value="2.5">2.5</option>
+        <option value="3">3.0</option>
+    </select>
+</label>
+
+
+
     <span class="word-ribbon-note">Plain text · formatting is for comfortable reading and print preview</span>
   </div>
   <section class="editor-ai-panel" aria-label="AI assignment assistant">
@@ -436,6 +497,18 @@
           <option value="coach">Coach and improve this draft</option>
           <option value="draft">Draft from assignment brief</option>
         </select>
+
+
+        
+<button type="button"
+        onclick="window.print()"
+        class="btn btn-primary">
+    <i class="fas fa-print"></i> Print
+</button>
+
+
+
+
       </label>
       <textarea id="editorAIInstruction" rows="2" maxlength="10000" placeholder="Tell the AI what you need. For a draft, paste the complete assignment brief here."></textarea>
       <button class="button button-primary" id="editorAIApply" type="button">Ask AI &amp; apply</button>
@@ -444,9 +517,38 @@
   </section>
   <div class="word-page-wrap">
     <textarea id="documentEditorText" aria-label="Document text" spellcheck="true" placeholder="Document text will appear here."></textarea>
+    
+   
+    
+<button type="button"
+        onclick="window.print()"
+        class="btn btn-primary">
+    <i class="fas fa-print"></i> Print
+</button>
+
+
+
   </div>
   <footer class="word-statusbar"><span id="editorWordCount">0 words</span><span>Saved document exports as Microsoft Word (.docx)</span></footer>
   <div id="editorMessage" class="form-message" aria-live="polite"></div>
+ 
+
+
+
+
+  <label for="editorLineSpacing">Line spacing</label>
+<select id="editorLineSpacing">
+  <option value="1">Single (1.0)</option>
+  <option value="1.15">1.15</option>
+  <option value="1.5" selected>1.5</option>
+  <option value="2">Double (2.0)</option>
+  <option value="2.5">2.5</option>
+  <option value="3">Triple (3.0)</option>
+</select>
+
+
+
+
 </dialog>
 <dialog id="passwordDialog" class="modal">
   <form method="dialog" class="modal-close"><button class="icon-button" aria-label="Close">×</button></form>

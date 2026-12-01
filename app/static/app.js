@@ -298,6 +298,10 @@ function renderOrders() {
       <button class="table-action" data-receipt="${order.id}">Receipt</button></td>
     </tr>`),
     "There are no orders yet. Create an order to start tracking sales."
+
+
+
+    
   );
 }
 
@@ -395,6 +399,33 @@ async function loadAIStatus() {
     ? `Using ${status.model}. Editor text is sent to OpenAI; results are saved automatically. After Undo, save to persist the restored version.`
     : "AI unavailable until OPENAI_API_KEY is configured. No demo text will be presented as an AI result.";
 }
+
+
+
+
+$("#documentEditorText").addEventListener("input", event => {
+  const current = event.currentTarget.value;
+
+  if (current !== previousEditorText) {
+    editorUndo.push(previousEditorText);
+    if (editorUndo.length > 100) editorUndo.shift();
+    editorRedo = [];
+    previousEditorText = current;
+  }
+
+  updateEditorWordCount();
+});
+
+// EDITOR LINE SPACING
+$("#editorLineSpacing").addEventListener("change", event => {
+  const spacing = event.currentTarget.value;
+  $("#documentEditorText").style.lineHeight = spacing;
+});
+
+
+
+
+
 
 async function loadShirts() {
   const orders = await api("/api/tshirts");
