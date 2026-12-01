@@ -255,37 +255,38 @@ tbody tr:hover{background:#fcfcfe}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print {.no-print {display: none !important;} body { background: white;}}
 @media print {
-    /* Hide everything on the page */
     body * {
         visibility: hidden !important;
     }
 
-    /* Show only the document editor */
-    #documentEditorText,
-    #documentEditorText * {
-        visibility: visible !important;
-    }
-
     #documentEditorText {
+        visibility: visible !important;
         position: absolute;
         left: 0;
         top: 0;
         width: 100%;
         height: auto;
         min-height: 100%;
-        border: none;
-        box-shadow: none;
-        outline: none;
-        resize: none;
-        overflow: visible;
-        color: black;
-        background: white;
+        border: none !important;
+        box-shadow: none !important;
+        outline: none !important;
+        resize: none !important;
+        overflow: visible !important;
+        color: black !important;
+        background: white !important;
+        padding: 0 !important;
         font-size: 12pt;
-        padding: 0;
     }
 
     @page {
         size: A4;
         margin: 20mm;
+    }
+
+    @page {
+        @bottom-center {
+            content: counter(page);
+            font-size: 10pt;
+        }
     }
 }
