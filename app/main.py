@@ -3,7 +3,6 @@ from io import BytesIO
 from pathlib import Path
 from typing import Literal
 from urllib.parse import quote
-from .reset import router as reset_router
 from fastapi import FastAPI, Depends, HTTPException, Request, Response, UploadFile, File, Form
 from fastapi.responses import FileResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -265,116 +264,6 @@ def admin_recovery_page():
     if len(ADMIN_RESET_TOKEN.encode("utf-8")) < 32:
         raise HTTPException(404, "Not found.")
     return FileResponse("app/static/admin-recovery.html")
-
-
-
-# ==================================================
-# SYSTEM RESET - ADMIN ONLY
-# Preserves all registered user accounts
-# ==================================================
-
-@app.post("/api/admin/system-reset")
-def system_reset(
-    confirmation: str = Form(...),
-    db: Session = Depends(get_db),
-    user: models.User = Depends(require_roles("admin")),
-):
-    # Require the administrator to type RESET
-    if confirmation != "RESET":
-        raise HTTPException(
-            status_code=400,
-            detail="Confirmation incorrect. Type RESET to continue."
-        )
-
-    try:
-        # 1. Preserve user accounts but unlink customer profiles
-        db.query(models.User).filter(
-            models.User.customer_id.isnot(None)
-        ).update(
-            {models.User.customer_id: None},
-            synchronize_session=False
-        )
-
-        # 2. Delete job updates
-        db.query(models.JobUpdate).delete(
-            synchronize_session=False
-        )
-
-        # 3. Delete document jobs
-        db.query(models.DocumentJob).delete(
-            synchronize_session=False
-        )
-
-        # 4. Delete T-shirt orders
-        db.query(models.TshirtOrder).delete(
-            synchronize_session=False
-        )
-
-        # 5. Delete payments
-        db.query(models.Payment).delete(
-            synchronize_session=False
-        )
-
-        # 6. Delete order items
-        db.query(models.OrderItem).delete(
-            synchronize_session=False
-        )
-
-        # 7. Delete orders
-        db.query(models.Order).delete(
-            synchronize_session=False
-        )
-
-        # 8. Delete customers
-        db.query(models.Customer).delete(
-            synchronize_session=False
-        )
-
-        # 9. Delete products and stock records
-        db.query(models.Product).delete(
-            synchronize_session=False
-        )
-
-        # 10. Delete expenses
-        db.query(models.Expense).delete(
-            synchronize_session=False
-        )
-
-        # 11. Delete machines
-        db.query(models.Machine).delete(
-            synchronize_session=False
-        )
-
-        # 12. Delete services
-        db.query(models.Service).delete(
-            synchronize_session=False
-        )
-
-        # 13. Delete audit logs
-        db.query(models.AuditLog).delete(
-            synchronize_session=False
-        )
-
-        # Save all deletions together
-        db.commit()
-
-        return {
-            "success": True,
-            "message": "System reset completed successfully.",
-            "preserved": "All user accounts, passwords and roles.",
-            "reset_by": user.email,
-        }
-
-    except Exception as error:
-        db.rollback()
-        logging.getLogger("printbiz").exception(
-            "System reset failed."
-        )
-
-        raise HTTPException(
-            status_code=500,
-            detail="System reset failed. Database changes were rolled back."
-        ) from error
 
 @app.get("/register")
 def register_page():
