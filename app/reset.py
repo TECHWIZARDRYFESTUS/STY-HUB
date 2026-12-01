@@ -98,7 +98,22 @@ def reset_system_data(
     admin: User = Depends(require_admin),
 ):
     try:
-    
+        # ------------------------------------------
+        # 1. PRESERVE USER ACCOUNTS
+        # ------------------------------------------
+        # Customer records may be linked to user
+        # accounts. Clear only that optional link
+        # before deleting customers.
+        db.query(User).filter(
+            User.customer_id.isnot(None)
+        ).update(
+            {User.customer_id: None},
+            synchronize_session=False
+        )
+
+        # ------------------------------------------
+        # 2. DELETE JOB UPDATES
+        # ------------------------------------------
         db.query(JobUpdate).delete(
             synchronize_session=False
         )
