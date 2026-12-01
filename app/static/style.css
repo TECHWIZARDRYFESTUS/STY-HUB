@@ -255,35 +255,38 @@ tbody tr:hover{background:#fcfcfe}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print {.no-print {display: none !important;} body { background: white;}}
 @media print {
-
-    @page {
-        size: A4;
-        margin: 20mm;
-    }
-
-    /* Hide application elements */
     body * {
         visibility: hidden !important;
     }
 
-    /* Show only document content */
     #documentEditorText {
         visibility: visible !important;
         position: absolute;
         left: 0;
         top: 0;
         width: 100%;
+        height: auto;
+        min-height: 100%;
         border: none !important;
         box-shadow: none !important;
-        background: white !important;
+        outline: none !important;
+        resize: none !important;
+        overflow: visible !important;
         color: black !important;
+        background: white !important;
+        padding: 0 !important;
+        font-size: 12pt;
     }
 
-    /* Remove unwanted footer and header elements */
-    footer,
-    .footer,
-    .document-footer,
-    .document-header {
-        display: none !important;
+    @page {
+        size: A4;
+        margin: 20mm;
+    }
+
+    @page {
+        @bottom-center {
+            content: counter(page);
+            font-size: 10pt;
+        }
     }
 }
