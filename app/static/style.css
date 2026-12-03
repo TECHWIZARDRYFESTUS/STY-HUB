@@ -369,3 +369,48 @@ body {
         background: transparent !important;
     }
 }
+
+/* =========================================
+   STY HUB - MOBILE DASHBOARD BACKGROUND FIX
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    html {
+        min-height: 100%;
+        background-color: #101827 !important;
+    }
+
+    body {
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+
+        background-color: #101827 !important;
+        background-image: url("/static/images/sty-hub-background.png") !important;
+        background-position: center top !important;
+        background-size: cover !important;
+        background-repeat: no-repeat !important;
+        background-attachment: scroll !important;
+    }
+
+    /* Make dashboard wrappers transparent */
+    .app-shell,
+    .main-content,
+    .page-wrap {
+        background-color: transparent !important;
+        background-image: none !important;
+    }
+
+    /* Preserve the background behind dashboard content */
+    .main-content {
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    /* Keep dashboard cards readable */
+    .card,
+    .stat-card,
+    .dashboard-card {
+        background-color: rgba(255, 255, 255, 0.94);
+    }
+}
