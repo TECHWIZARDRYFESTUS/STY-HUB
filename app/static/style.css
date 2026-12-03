@@ -290,6 +290,7 @@ tbody tr:hover{background:#fcfcfe}
 }
 
 
+
 /* ========================================
    STY-HUB PERSONAL BACKGROUND
 ======================================== */
@@ -300,35 +301,119 @@ body {
 }
 
 body {
-    background-image:
+    min-height: 100vh;
+    background:
         linear-gradient(
-            rgba(5, 12, 25, 0.68),
-            rgba(5, 12, 25, 0.78)
+            rgba(5, 12, 25, 0.45),
+            rgba(5, 12, 25, 0.60)
         ),
-        url("/static/images/sty-hub-background.png");
-
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+        url("/static/images/sty-hub-background.png")
+        center center / cover no-repeat fixed !important;
     background-color: #101827;
 }
 
-@media (max-width: 768px) {
-    body {
-        background-attachment: scroll;
-        background-position: center top;
-
-/* Professional glass-style content */
-
-.container,
-.main-content {
-    background: rgba(255, 255, 255, 0.90);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-radius: 14px;
-    padding: 25px;
+/* Allow the personal background to show on the login screen */
+.auth-screen {
+    background: transparent !important;
 }
 
+/* Use the personal image instead of the stationery illustration */
+.auth-hero {
+    background:
+        linear-gradient(
+            rgba(5, 12, 25, 0.45),
+            rgba(5, 12, 25, 0.60)
+        ),
+        url("/static/images/sty-hub-background.png")
+        center center / cover no-repeat !important;
+}
+
+/* Keep the login panel readable */
+.auth-side {
+    background: rgba(250, 251, 252, 0.90) !important;
+}
+
+/* Keep the dashboard background visible */
+.main-content {
+    background: transparent !important;
+}
+
+/* Mobile background */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll !important;
+        background-position: center top !important;
+    }
+
+    .auth-hero {
+        background-attachment: scroll !important;
+        background-position: center center !important;
+    }
+}
+
+
+/* ========================================
+   STY-HUB PERSONAL BACKGROUND
+======================================== */
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background-image:
+        linear-gradient(
+            rgba(5, 12, 25, 0.30),
+            rgba(5, 12, 25, 0.48)
+        ),
+        url("/static/images/sty-hub-background.png") !important;
+
+    background-position: center center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    background-color: #101827;
+}
+
+/* Login screen */
+.auth-screen {
+    background: transparent !important;
+}
+
+.auth-hero {
+    background-image:
+        linear-gradient(
+            rgba(5, 12, 25, 0.30),
+            rgba(5, 12, 25, 0.48)
+        ),
+        url("/static/images/sty-hub-background.png") !important;
+
+    background-position: center center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+}
+
+.auth-side {
+    background: rgba(250, 251, 252, 0.94) !important;
+}
+
+/* Dashboard */
+.main-content {
+    background: transparent !important;
+}
+
+/* Mobile screens */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll !important;
+        background-position: center center !important;
+        background-size: cover !important;
+    }
+
+    .auth-hero {
+        background-position: center center !important;
+        background-size: cover !important;
     }
 }
