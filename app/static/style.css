@@ -285,5 +285,50 @@ tbody tr:hover{background:#fcfcfe}
     .document-footer,
     .document-header {
         display: none !important;
+        
+    }
+}
+
+
+/* ========================================
+   STY-HUB PERSONAL BACKGROUND
+======================================== */
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    background-image:
+        linear-gradient(
+            rgba(5, 12, 25, 0.68),
+            rgba(5, 12, 25, 0.78)
+        ),
+        url("/static/images/sty-hub-background.png");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #101827;
+}
+
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+        background-position: center top;
+
+/* Professional glass-style content */
+
+.container,
+.main-content {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 14px;
+    padding: 25px;
+}
+
     }
 }
