@@ -292,99 +292,87 @@ tbody tr:hover{background:#fcfcfe}
 
 
 
-/* ========================================
-   STY-HUB CLEAR & VISIBLE BACKGROUND
-   DESKTOP + MOBILE
-======================================== */
 
-html,
-body {
+/* ============================================
+   STY-HUB PROFESSIONAL BACKGROUND
+   DESKTOP + MOBILE DASHBOARD + LOGIN
+============================================ */
+
+/* Main page background */
+html {
     min-height: 100%;
+    background-color: #101827 !important;
 }
 
 body {
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
     margin: 0;
 
     background-color: #101827 !important;
-    background-image:
-        url("/static/images/sty-hub-background.png") !important;
-
+    background-image: url("/static/images/sty-hub-background.png") !important;
     background-position: center center !important;
     background-size: cover !important;
     background-repeat: no-repeat !important;
-    background-attachment: fixed !important;
+    background-attachment: fixed;
 }
 
-/* LOGIN HERO */
+/* Dashboard background containers */
+.app-shell {
+    background: transparent !important;
+}
+
+.main-content {
+    background: transparent !important;
+}
+
+/* Dashboard page area */
+.page-wrap {
+    background: transparent !important;
+}
+
+/* Dashboard sections */
+.view,
+.view.active,
+.content-grid,
+.dashboard-grid {
+    background: transparent !important;
+}
+
+/* Login page */
 .auth-screen {
     background: transparent !important;
 }
 
 .auth-hero {
-    background-image:
-        url("/static/images/sty-hub-background.png") !important;
-
+    background-image: url("/static/images/sty-hub-background.png") !important;
     background-position: center center !important;
     background-size: cover !important;
     background-repeat: no-repeat !important;
 }
 
-/* LOGIN PANEL */
+/* Keep login form readable */
 .auth-side {
     background: rgba(250, 251, 252, 0.94) !important;
 }
 
-/* DASHBOARD BACKGROUND */
-.main-content {
-    background: transparent !important;
+/* Keep dashboard cards readable */
+.card,
+.stat-card {
+    background-color: rgba(255, 255, 255, 0.94) !important;
 }
 
-/* MOBILE PHONES AND TABLETS */
-@media screen and (max-width: 768px) {
-    body {
-        min-height: 100vh;
-        min-height: 100dvh;
-
-        background-image:
-            url("/static/images/sty-hub-background.png") !important;
-
-        background-position: center center !important;
-        background-size: cover !important;
-        background-repeat: no-repeat !important;
-        background-attachment: scroll !important;
-    }
-
-    .auth-hero {
-        background-image:
-            url("/static/images/sty-hub-background.png") !important;
-
-        background-position: center center !important;
-        background-size: cover !important;
-        background-repeat: no-repeat !important;
-    }
-
-    .main-content {
-        background: transparent !important;
-    }
+/* Keep header readable */
+.topbar {
+    background: rgba(255, 255, 255, 0.93) !important;
 }
 
-/* =========================================
-   STY HUB - MOBILE DASHBOARD BACKGROUND FIX
-========================================= */
+/* Mobile dashboard background */
+@media screen and (max-width: 620px) {
 
-@media screen and (max-width: 768px) {
-
-    html {
-        min-height: 100%;
-        background-color: #101827 !important;
-    }
-
+    html,
     body {
-        min-height: 100vh !important;
-        min-height: 100dvh !important;
-
+        min-height: 100% !important;
         background-color: #101827 !important;
         background-image: url("/static/images/sty-hub-background.png") !important;
         background-position: center top !important;
@@ -393,24 +381,35 @@ body {
         background-attachment: scroll !important;
     }
 
-    /* Make dashboard wrappers transparent */
-    .app-shell,
-    .main-content,
-    .page-wrap {
-        background-color: transparent !important;
-        background-image: none !important;
+    .app-shell {
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+        background: transparent !important;
     }
 
-    /* Preserve the background behind dashboard content */
     .main-content {
-        min-height: 100vh;
-        min-height: 100dvh;
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+        height: auto !important;
+        background: transparent !important;
     }
 
-    /* Keep dashboard cards readable */
-    .card,
-    .stat-card,
-    .dashboard-card {
-        background-color: rgba(255, 255, 255, 0.94);
+    .page-wrap,
+    .view,
+    .view.active,
+    .content-grid,
+    .dashboard-grid {
+        background: transparent !important;
     }
 }
+
+/* Tablets */
+@media screen and (min-width: 621px) and (max-width: 850px) {
+    body {
+        background-attachment: scroll !important;
+    }
+}
+
+/* ============================================
+   END STY-HUB BACKGROUND
+============================================ */
