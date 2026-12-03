@@ -291,13 +291,15 @@ tbody tr:hover{background:#fcfcfe}
 
 
 
+
 /* ========================================
-   STY-HUB BACKGROUND - DESKTOP & MOBILE
+   STY-HUB CLEAR & VISIBLE BACKGROUND
+   DESKTOP + MOBILE
 ======================================== */
 
-html {
+html,
+body {
     min-height: 100%;
-    background-color: #101827;
 }
 
 body {
@@ -307,10 +309,6 @@ body {
 
     background-color: #101827 !important;
     background-image:
-        linear-gradient(
-            rgba(5, 12, 25, 0.35),
-            rgba(5, 12, 25, 0.50)
-        ),
         url("/static/images/sty-hub-background.png") !important;
 
     background-position: center center !important;
@@ -319,17 +317,13 @@ body {
     background-attachment: fixed !important;
 }
 
-/* LOGIN SCREEN */
+/* LOGIN HERO */
 .auth-screen {
     background: transparent !important;
 }
 
 .auth-hero {
     background-image:
-        linear-gradient(
-            rgba(5, 12, 25, 0.35),
-            rgba(5, 12, 25, 0.50)
-        ),
         url("/static/images/sty-hub-background.png") !important;
 
     background-position: center center !important;
@@ -337,11 +331,12 @@ body {
     background-repeat: no-repeat !important;
 }
 
+/* LOGIN PANEL */
 .auth-side {
     background: rgba(250, 251, 252, 0.94) !important;
 }
 
-/* DASHBOARD */
+/* DASHBOARD BACKGROUND */
 .main-content {
     background: transparent !important;
 }
@@ -353,10 +348,6 @@ body {
         min-height: 100dvh;
 
         background-image:
-            linear-gradient(
-                rgba(5, 12, 25, 0.35),
-                rgba(5, 12, 25, 0.50)
-            ),
             url("/static/images/sty-hub-background.png") !important;
 
         background-position: center center !important;
@@ -365,11 +356,10 @@ body {
         background-attachment: scroll !important;
     }
 
-    .auth-screen {
-        background: transparent !important;
-    }
-
     .auth-hero {
+        background-image:
+            url("/static/images/sty-hub-background.png") !important;
+
         background-position: center center !important;
         background-size: cover !important;
         background-repeat: no-repeat !important;
