@@ -62,7 +62,14 @@ if not SESSION_SECRET:
     SESSION_SECRET = secrets.token_urlsafe(48)
     logging.getLogger("printbiz").warning("SESSION_SECRET is unset; active sessions will expire when the app restarts.")
 app = FastAPI(title=BUSINESS_NAME, version="1.0.0", description="Stationery, printing and AI document business platform")
-app.mount("/static", StaticFiles(directory="app/static"), name="static")
+# Serve website static files using a path relative to this app package.
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+
+app.mount(
+    "/static",
+    StaticFiles(directory=str(STATIC_DIR)),
+    name="static"
+)
 
 def user_payload(user: models.User) -> dict:
     return {
